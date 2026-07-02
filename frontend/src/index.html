@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JCDPROGRAMERPAY - Pasarela de Pago Profesional (Sandbox)</title>
+  <!-- SEO & Meta Tags -->
+  <meta name="description" content="Simulación de pasarela de pago premium y profesional con REST API y validación de tarjetas 3D interactiva.">
+  <meta name="author" content="JCDPROGRAMERPAY Inc.">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons for premium UI look -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="gradient-bg">
+    <div class="g1"></div>
+    <div class="g2"></div>
+    <div class="g3"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo">
+        <i class="fa-solid fa-wand-magic-sparkles logo-icon"></i>
+        <h1>JCDPROGRAMER<span>PAY</span></h1>
+      </div>
+      <div class="sandbox-badge">
+        <span class="pulse-dot"></span>
+        <span class="badge-text">SANDBOX MODE</span>
+      </div>
+    </header>
+
+    <!-- Main Grid -->
+    <main class="main-grid">
+      
+      <!-- Left Column: Checkout and Form -->
+      <section class="checkout-section glass-card">
+        <div class="card-header-info">
+          <h2>Detalles del Pago</h2>
+          <p>Ingrese los datos de su tarjeta para completar la transacción de forma segura.</p>
+        </div>
+
+        <!-- 3D Card Display Container -->
+        <div class="card-container">
+          <div class="credit-card" id="creditCard">
+            <!-- Front of Card -->
+            <div class="card-front">
+              <div class="card-glow"></div>
+              <div class="card-top-row">
+                <div class="card-chip">
+                  <div class="chip-lines"></div>
+                </div>
+                <div class="card-type-logo" id="cardTypeLogo">
+                  <!-- JS inserts logo here -->
+                  <i class="fa-solid fa-credit-card"></i>
+                </div>
+              </div>
+              <div class="card-number-display" id="cardNumberDisplay">•••• •••• •••• ••••</div>
+              <div class="card-bottom-row">
+                <div class="card-holder-group">
+                  <div class="card-label">TITULAR</div>
+                  <div class="card-value-display" id="cardHolderDisplay">NOMBRE COMPLETO</div>
+                </div>
+                <div class="card-expiry-group">
+                  <div class="card-label">EXPIRA</div>
+                  <div class="card-value-display" id="cardExpiryDisplay">MM/YY</div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Back of Card -->
+            <div class="card-back">
+              <div class="card-glow"></div>
+              <div class="black-bar"></div>
+              <div class="signature-cvv-row">
+                <div class="signature-bar">
+                  <span>JCDPROGRAMERPAY Secure Card</span>
+                </div>
+                <div class="cvv-display-box">
+                  <div class="card-label">CVV</div>
+                  <div class="cvv-digits" id="cardCvvDisplay">•••</div>
+                </div>
+              </div>
+              <div class="card-back-info">
+                <p>Esta tarjeta es ficticia y se utiliza exclusivamente para fines de prueba en el entorno sandbox de JCDPROGRAMERPAY.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Inputs -->
+        <form class="payment-form" id="paymentForm" novalidate>
+          <div class="input-group">
+            <label for="inputHolder"><i class="fa-regular fa-user"></i> Nombre del Titular</label>
+            <input type="text" id="inputHolder" placeholder="Ej. John Doe" autocomplete="off" required>
+            <span class="error-msg" id="errorHolder"></span>
+          </div>
+
+          <div class="input-group">
+            <label for="inputNumber"><i class="fa-regular fa-credit-card"></i> Número de Tarjeta</label>
+            <div class="input-with-icon">
+              <input type="text" id="inputNumber" placeholder="0000 0000 0000 0000" maxlength="19" autocomplete="off" required>
+              <i class="fa-solid fa-lock input-secure-lock"></i>
+            </div>
+            <span class="error-msg" id="errorNumber"></span>
+          </div>
+
+          <div class="form-row">
+            <div class="input-group">
+              <label for="inputExpiry"><i class="fa-regular fa-calendar"></i> Vencimiento</label>
+              <input type="text" id="inputExpiry" placeholder="MM/YY" maxlength="5" autocomplete="off" required>
+              <span class="error-msg" id="errorExpiry"></span>
+            </div>
+            <div class="input-group">
+              <label for="inputCvv"><i class="fa-solid fa-key"></i> CVV</label>
+              <input type="password" id="inputCvv" placeholder="•••" maxlength="4" autocomplete="off" required>
+              <span class="error-msg" id="errorCvv"></span>
+            </div>
+          </div>
+
+          <div class="input-group amount-group">
+            <label for="inputAmount"><i class="fa-solid fa-money-bill-wave"></i> Monto de Pago (USD)</label>
+            <div class="amount-input-wrapper">
+              <span class="currency-symbol">$</span>
+              <input type="number" id="inputAmount" placeholder="250.00" value="250.00" min="0.01" step="0.01" required>
+            </div>
+            <span class="error-msg" id="errorAmount"></span>
+          </div>
+
+          <!-- Checkout Button -->
+          <button type="submit" class="pay-btn" id="payButton">
+            <span class="btn-text"><i class="fa-solid fa-shield-halved"></i> Pagar de forma segura</span>
+            <span class="btn-spinner hidden"></span>
+          </button>
+        </form>
+
+        <!-- Sandbox Autofill Drawer -->
+        <div class="sandbox-drawer">
+          <h3>Tarjetas de Prueba (Sandbox)</h3>
+          <p>Haz clic en cualquiera para autocompletar el formulario con escenarios de prueba:</p>
+          <div class="demo-buttons">
+            <button type="button" class="demo-btn visa" data-card="visa">
+              <i class="fa-brands fa-cc-visa"></i> Aprobado (Visa)
+            </button>
+            <button type="button" class="demo-btn mastercard" data-card="mastercard">
+              <i class="fa-brands fa-cc-mastercard"></i> Sin Fondos (MC)
+            </button>
+            <button type="button" class="demo-btn amex" data-card="amex">
+              <i class="fa-brands fa-cc-amex"></i> Expirada (Amex)
+            </button>
+            <button type="button" class="demo-btn discover" data-card="discover">
+              <i class="fa-brands fa-cc-discover"></i> Bloqueada (Disc)
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Sidebar (Summary and Logs) -->
+      <section class="sidebar-section">
+        
+        <!-- Summary Box -->
+        <div class="summary-box glass-card">
+          <div class="box-header">
+            <h3><i class="fa-solid fa-receipt"></i> Resumen de Compra</h3>
+          </div>
+          <div class="summary-details">
+            <div class="summary-row">
+              <span>Suscripción Premium JCDProgramer</span>
+              <span id="summarySubtotal">$250.00</span>
+            </div>
+            <div class="summary-row">
+              <span>Tasa del Sistema (0%)</span>
+              <span>$0.00</span>
+            </div>
+            <div class="divider"></div>
+            <div class="summary-row total">
+              <span>Monto Total</span>
+              <span id="summaryTotal">$250.00</span>
+            </div>
+          </div>
+          <div class="security-pills">
+            <div class="pill"><i class="fa-solid fa-shield-cat"></i> PCI-DSS Compliant</div>
+            <div class="pill"><i class="fa-solid fa-lock"></i> SSL 256-bit</div>
+          </div>
+        </div>
+
+        <!-- Transactions History -->
+        <div class="history-box glass-card">
+          <div class="box-header">
+            <h3><i class="fa-solid fa-clock-rotate-left"></i> Historial (Sandbox)</h3>
+            <button class="refresh-btn" id="refreshHistory" title="Actualizar historial">
+              <i class="fa-solid fa-rotate"></i>
+            </button>
+          </div>
+          <div class="table-container">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th>Transacción</th>
+                  <th>Tarjeta</th>
+                  <th>Monto</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="transactionHistoryBody">
+                <!-- Loaded dynamically by JS -->
+                <tr class="loading-row">
+                  <td colspan="4"><i class="fa-solid fa-spinner fa-spin"></i> Cargando transacciones...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- Toast Notifications Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>&copy; 2026 JCDPROGRAMERPAY Inc. Sandbox de pruebas de Pasarela de Pagos de Alta Gama. Todos los derechos reservados.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
